@@ -1,8 +1,16 @@
-server:
-  port: 8082 # Player é 8081, Gateway é 8080, Config é 8888, Eureka é 8761
-
 spring:
+  cloud:
+    config:
+      # Faz o app parar de subir se o config server não responder
+      fail-fast: true
+      # Tenta novamente várias vezes antes de desistir
+      retry:
+        max-attempts: 20
+        initial-interval: 2000
   application:
-    name: inventario-docker
+    name: inventario-docker # Nome que ele vai buscar no Config Server e no Eureka
   config:
-    import: "optional:configserver:http://localhost:8888/" # Aponta pro Config Server
+    import: "optional:configserver:http://config-server:8888/"
+
+server:
+  port: 8082 # Porta fixa pra testar local (no Docker isso muda, mas deixa assim por enqto)
