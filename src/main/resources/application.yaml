@@ -1,0 +1,8 @@
+server:
+  port: 8082 # Player é 8081, Gateway é 8080, Config é 8888, Eureka é 8761
+
+spring:
+  application:
+    name: inventario-docker
+  config:
+    import: "optional:configserver:http://localhost:8888/" # Aponta pro Config Server
